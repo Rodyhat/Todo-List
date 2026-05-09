@@ -16,6 +16,7 @@ const reducer = (state = list, action) => {
 const Wrapper = ({ children }) => {
   let [addAllTask, setAddAllTask] = useReducer(reducer, list);
   let [todoList, setTodoList] = useState(''); //handles the input
+  let [edit, setEdit] = useState('')
   const changeList = (e) => {
     setTodoList(e.target.value)
   }
@@ -24,13 +25,16 @@ const Wrapper = ({ children }) => {
     setAddAllTask({ type: 'ADDLIST', payload: todoList })
     setTodoList('')
   }
+  const deleteTask = (id) => {
+    setAddAllTask({ type: "DELETELIST", payload: id })
+  }
 
   const handleSubmit = (e) => {
     e.preventDefault();
   }
 
   return (
-    <MyContext.Provider value={{ addAllTask, todoList, changeList, changeAllTask, handleSubmit }}>
+    <MyContext.Provider value={{ addAllTask, todoList, changeList, changeAllTask, handleSubmit, deleteTask }}>
       <div>
         {...children}
       </div>
