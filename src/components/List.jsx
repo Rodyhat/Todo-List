@@ -1,20 +1,58 @@
 import { useContext } from "react";
 import { MyContext } from "./context/context";
-import { FaEdit, FaTrash } from "react-icons/fa"
+import { FaEdit, FaTrash, FaSave } from "react-icons/fa";
+import "./Todo.css";
 
 const List = () => {
-    let { addAllTask, todoList, changeList, changeAllTask, deleteTask } = useContext(MyContext)
+
+    const {
+        addAllTask,
+        deleteTask,
+        editId,
+        editTask,
+        changeAllTask
+    } = useContext(MyContext);
+
     return (
 
-        <div>
+        <div className="task-list">
+
             {addAllTask.map(task => (
-                <div key={task.id}>
-                    <h1>{task.myTask} <button><FaEdit /></button>
-                        <button onClick={() => deleteTask(task.id)}><FaTrash/></button></h1>
+
+                <div className="task-card" key={task.id}>
+                    <span className="task-text">{task.myTask}</span>
+
+                    <div className="task-buttons">
+                        {editId === task.id ? (
+                            <button
+                                className="save"
+                                onClick={changeAllTask}
+                            >
+                                <FaSave />
+                            </button>
+                        ) : (
+                            <button
+                                className="edit"
+                                onClick={() => editTask(task.id, task.myTask)}
+                            >
+                                <FaEdit />
+                            </button>
+                        )}
+
+                        <button
+                            className="delete"
+                            onClick={() => deleteTask(task.id)}
+                        >
+                            <FaTrash />
+                        </button>
+                    </div>
                 </div>
+
             ))}
+
         </div>
-    )
-}
+
+    );
+};
 
 export default List;

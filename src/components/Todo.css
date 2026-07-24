@@ -1,0 +1,162 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Inter, sans-serif;
+}
+
+body {
+  background: #f8fafc;
+}
+
+.todo-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+}
+
+.task-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: #fff;
+  padding: 18px 20px;
+  margin-bottom: 15px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.todo-card {
+  width: 600px;
+  background: #fff;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.todo-card h1 {
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.todo-card p {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.task-text {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 500;
+  color: #1e293b;
+  line-height: 1.4;
+}
+
+.task-buttons button {
+  width: 42px;
+  height: 42px;
+
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  border: none;
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  color: #fff;
+  font-size: 15px;
+  line-height: 1;
+
+  transition: all 0.2s ease;
+}
+
+form {
+  display: flex;
+  gap: 15px;
+}
+
+input {
+  flex: 1;
+  padding: 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 16px;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus {
+  border-color: #2563eb;
+}
+
+form button {
+  padding: 15px 28px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background: #1d4ed8;
+}
+
+.task-list {
+  width: 600px;
+  margin: 25px auto;
+}
+
+.task-card span {
+  font-size: 17px;
+  color: #1e293b;
+  word-break: break-word;
+}
+
+.task-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.edit {
+  background: #f59e0b;
+}
+
+.edit:hover {
+  background: #d97706;
+}
+
+.save {
+  background: #10b981;
+}
+
+.save:hover {
+  background: #059669;
+}
+
+.delete {
+  background: #ef4444;
+}
+
+.delete:hover {
+  background: #dc2626;
+}
+
+@media (max-width: 650px) {
+  .todo-card,
+  .task-list {
+    width: 95%;
+  }
+
+  form {
+    flex-direction: column;
+  }
+
+  form button {
+    width: 100%;
+  }
+}

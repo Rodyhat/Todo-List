@@ -9,21 +9,31 @@ const reducer = (state = list, action) => {
   else if (type === 'DELETELIST') {
     return state.filter(mylist => mylist.id !== payload);
   }
+  else if (type === 'EDITLIST') {
+    return state.map(task =>
+      (task.id === payload.id) ? { ...task, myTask: payload.newTask } : task
+    )
+  }
   else {
     return state;
   }
 }
 const Wrapper = ({ children }) => {
   let [addAllTask, setAddAllTask] = useReducer(reducer, list);
-  let [todoList, setTodoList] = useState(''); //handles the input
-  let [edit, setEdit] = useState('')
+  let [inputValue, setInputValue] = useState('')
+  let [editId, setEditId] = useState(null)
   const changeList = (e) => {
-    setTodoList(e.target.value)
+    changeInputValue(e.target.value);
   }
 
   const changeAllTask = () => {
-    setAddAllTask({ type: 'ADDLIST', payload: todoList })
-    setTodoList('')
+    if (editId) {
+      setAddAllTask({ type: 'EDITLIST', payload: { id: editId, newTask: inputValue } })
+      setEditId(null)
+    } else {
+      setAddAllTask({ type: 'ADDLIST', payload: inputValue })
+    }
+    setInputValue('')
   }
   const deleteTask = (id) => {
     setAddAllTask({ type: "DELETELIST", payload: id })
@@ -33,8 +43,16 @@ const Wrapper = ({ children }) => {
     e.preventDefault();
   }
 
+  const changeInputValue = (newInputValue) => {
+    setInputValue(newInputValue);
+  }
+
+  const editTask = (id, taskText) => {
+    setInputValue(taskText)
+    setEditId(id)
+  }
   return (
-    <MyContext.Provider value={{ addAllTask, todoList, changeList, changeAllTask, handleSubmit, deleteTask }}>
+    <MyContext.Provider value={{ addAllTask, changeList, changeAllTask, handleSubmit, deleteTask, changeInputValue, inputValue, editId, editTask }}>
       <div>
         {...children}
       </div>
